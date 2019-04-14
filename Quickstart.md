@@ -75,5 +75,6 @@ export default class Post extends Entity {
   }
 }
 ```
+_HINT: Each of these classes can be very quickly generated using a good IDE, like IntelliJ._
 
 **NOTE: this quickstart guide is still under construction. This will be finished as soon as possible.**

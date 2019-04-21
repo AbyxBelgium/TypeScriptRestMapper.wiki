@@ -201,7 +201,7 @@ Storing a new post is just as easy:
 let postService: Service<Post> = new Service<Post>(Post, "http://localhost:8080");
 let post: Post = new Post();
 post.title = "Lorem ipsum";
-post.body = "Dolor sit amet.;'
+post.body = "Dolor sit amet.";
 
 let categoryService: Service<Category> = new Service<Category>(Category, "http://localhost:8080");
 let generalCategory = categoryService.retrieve(2);

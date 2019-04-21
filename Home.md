@@ -3,7 +3,8 @@ The TypeScriptRestMapper package provides an easy-to-use and efficient way to au
 This is the main wiki-page for this project. If you want to start quickly and see some real-life examples, you can follow our [Quickstart](quickstart) guide. If you want a more in-depth and thorough explanation of the different concepts present in this package, you can read following pages in the order given here:
 
 1. [Entity](Entity)
-2. [Service](Service)
+2. [Decorators](Decorators)
+3. [Service](Service)
 
 ## FAQ:
 **Q:** I'm getting a console warning telling me that some property was not found on the results. What does this mean?

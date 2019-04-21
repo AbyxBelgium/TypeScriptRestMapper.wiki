@@ -79,7 +79,9 @@ export default class Post extends Entity {
 
 **Category**
 ```typescript
-export default class Category {
+import {Entity} from "typescript-rest-mapper";
+
+export default class Category extends Entity {
   private _name: string;
 
   public get name(): string {
@@ -94,7 +96,9 @@ export default class Category {
 
 **User**
 ```typescript
-export default class User {
+import {Entity} from "typescript-rest-mapper";
+
+export default class User extends Entity {
   private _firstName: string;
   private _lastName: string;
   private _email: string;
@@ -128,6 +132,8 @@ _HINT: Each of these classes can be very quickly generated using a good IDE, lik
 
 TypeScript Rest Mapper requires you to follow some conventions in declaring the properties of an `Entity`. The field should be named the same as in the REST API, but with an underscore at the front. A `set()` and `get()` method should be provided for every field, but without the underscore.
 
+Note that we don't include the `id` field explicitly in the entities. This is not needed as the `Entity` superclass already provides this field as the package assumes that every REST API resource should contain an id.
+
 ## Decorators
 Now, at this point we know what values the API returns and we can start annotating the fields of our entities with the correct decorators. There are 3 important decorators available:
 
@@ -141,4 +147,79 @@ For each of these decorators, there is an array counterpart that should be used 
 * `StoreArray(type)`: Array analogue of the `Store()` decorator.
 * `UpdateArray(type)`: Array analogue of the `Update()` decorator.
 
-**NOTE: this quickstart guide is still under construction. This will be finished as soon as possible.**
+Now that we know which decorators exist, we can annotate each of our example entities with the correct decorators.
+
+**Post**
+Title, body and categories all need to be read from an API response. This is why we annotate them with the `read()` (and `readArray()` for categories) decorator. The entities stored by the backend REST server also need to be updated when a user creates or modifies a post. All fields should be updated accordingly and that's why we also need to annotate these fields with `update()` and `store()`. I'm only repeating the changes made to the fields of the class, the setters and getters remain the same:
+
+```typescript
+export default class Post extends Entity {
+  @Read() @Update() @Store()
+  private _title: string;
+  @Read() @Update() @Store()
+  private _body: string;
+  @ReadArray(Category) @UpdateArray(Category) @StoreArray(Category)
+  private _categories: Category[];
+}
+```
+
+**Category**
+The `Category` class can be annotated analogous to the `Post` class. A category's name should be read, stored and updated and thus we add all three decorators:
+
+```typescript
+export default class Category extends Entity {
+  @Read() @Update() @Store()
+  private _name: string;
+}
+```
+
+**User**
+Just like the two entities above, we can annotate the fields in the `User` class with all 3 decorators.
+
+```typescript
+export default class User extends Entity {
+  @Read() @Update() @Store()
+  private _firstName: string;
+  @Read() @Update() @Store()
+  private _lastName: string;
+  @Read() @Update() @Store()
+  private _email: string;
+}
+```
+
+## Services
+We're almost done. We can now simply communicate with the REST server by creating an instance of the `Service` class. This class needs one parameter: the `Entity` for which a `Service` needs to be constructed. To be able to retrieve the post with id 1, we can do this:
+
+```typescript
+let postService: Service<Post> = new Service<Post>(Post, "http://localhost:8080");
+let post: Post = postService.retrieve(1);
+// post is now a true TypeScript-object with all API information stored inside of it.
+```
+
+Storing a new post is just as easy:
+```typescript
+let postService: Service<Post> = new Service<Post>(Post, "http://localhost:8080");
+let post: Post = new Post();
+post.title = "Lorem ipsum";
+post.body = "Dolor sit amet.;'
+
+let categoryService: Service<Category> = new Service<Category>(Category, "http://localhost:8080");
+let generalCategory = categoryService.retrieve(2);
+post.categories = [generalCategory];
+
+postService.store(post);
+```
+
+_HINT: You can extend the Service-class and automatically fill in the base URL, if this stays the same over different invocations of the API:_
+
+```typescript
+export default class CustomService<T extends Entity> extends Service<T> {
+  constructor(x: (new () => T)) {
+    // Automatically fill in the base URL here!
+    super(x, "http://localhost:8080");
+  }
+}
+```
+
+## Conclusion
+At this point, you are able to start consuming simple API's. For more advanced use cases and examples, visit the other pages in this wiki.

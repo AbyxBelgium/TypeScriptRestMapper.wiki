@@ -42,6 +42,7 @@ We will be querying an example API that returns blog posts, categories and users
 ## Entities
 We will be creating a new class for each of these items. Every class needs to inherit from `Entity`, as these items form information that we will be retrieving from our API later on.
 
+**Post**
 ```typescript
 import {Entity} from "typescript-rest-mapper";
 
@@ -76,6 +77,7 @@ export default class Post extends Entity {
 }
 ```
 
+**Category**
 ```typescript
 export default class Category {
   private _name: string;
@@ -90,6 +92,7 @@ export default class Category {
 }
 ```
 
+**User**
 ```typescript
 export default class User {
   private _firstName: string;
@@ -132,9 +135,9 @@ Now, at this point we know what values the API returns and we can start annotati
 * `Store()`: This decorator indicates that the associated field is used to store an entity through the REST API. It will be used when calling `store()` on an associated `Service`.
 * `Update()`: This decorator indicates that the associated field is used to update an entity through the REST API. It will be used when calling `update()` on an associated `Service`.
 
-For each of these decorators, there is an array counterpart that should be used when the annotated field contains an array. A limitation currently posed by TypeScript, requires you to explicitly specify the type of objects stored in the array. The following three decorators should be used when working with arrays:
+For each of these decorators, there is an array counterpart that should be used when the annotated field contains an array. A [limitation currently posed](https://github.com/AbyxBelgium/TypeScriptRestMapper/issues/1) by TypeScript, requires you to explicitly specify the type of objects stored in the array. The following three decorators should be used when working with arrays:
 
-* `ReadArray(type)`: Threat the associated field of the received response from the API as an array and fill it in completely. Example: `ReadArray(Post)` when annotating a field `_posts: Post[]`.
+* `ReadArray(type)`: Treats the associated field of the received response from the API as an array and fill it in completely. Example: `ReadArray(Post)` when annotating a field `_posts: Post[]`.
 * `StoreArray(type)`: Array analogue of the `Store()` decorator.
 * `UpdateArray(type)`: Array analogue of the `Update()` decorator.
 

@@ -4,3 +4,7 @@ This is the main wiki-page for this project. If you want to start quickly and se
 
 1. [Entity](Entity)
 2. [Service](Service)
+
+## FAQ:
+**Q:** I'm getting a console warning telling me that some property was not found on the results. What does this mean?
+**A:** This warning is automatically generated when you've annotated a field with a `Read()` decorator, that's not found in the REST response. The warning can help you track down bugs.

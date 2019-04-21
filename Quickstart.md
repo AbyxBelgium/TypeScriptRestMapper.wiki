@@ -150,6 +150,7 @@ For each of these decorators, there is an array counterpart that should be used 
 Now that we know which decorators exist, we can annotate each of our example entities with the correct decorators.
 
 **Post**
+
 Title, body and categories all need to be read from an API response. This is why we annotate them with the `read()` (and `readArray()` for categories) decorator. The entities stored by the backend REST server also need to be updated when a user creates or modifies a post. All fields should be updated accordingly and that's why we also need to annotate these fields with `update()` and `store()`. I'm only repeating the changes made to the fields of the class, the setters and getters remain the same:
 
 ```typescript
@@ -164,6 +165,7 @@ export default class Post extends Entity {
 ```
 
 **Category**
+
 The `Category` class can be annotated analogous to the `Post` class. A category's name should be read, stored and updated and thus we add all three decorators:
 
 ```typescript
@@ -174,6 +176,7 @@ export default class Category extends Entity {
 ```
 
 **User**
+
 Just like the two entities above, we can annotate the fields in the `User` class with all 3 decorators.
 
 ```typescript

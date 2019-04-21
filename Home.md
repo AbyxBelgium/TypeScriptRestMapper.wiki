@@ -7,6 +7,9 @@ This is the main wiki-page for this project. If you want to start quickly and se
 
 ## FAQ:
 **Q:** I'm getting a console warning telling me that some property was not found on the results. What does this mean?
+
 **A:** This warning is automatically generated when you've annotated a field with a `Read()` decorator, that's not found in the REST response. The warning can help you track down bugs.
+
 **Q:** Why do I need to explicitly pass the type of an `Entity` when creating a `Service` or annotating arrays?
+
 **A:** One of the limitations posed by TypeScript is that we cannot access the generic type parameter during runtime, requiring you to explicitly pass this to a Service. TypeScript also does not expose the concrete type of an array at runtime, causing `ReadArray()`, `StoreArray()` and `UpdateArray()` to request it.
